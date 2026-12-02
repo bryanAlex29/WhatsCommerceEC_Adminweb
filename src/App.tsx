@@ -3,6 +3,7 @@ import logo from '@/assets/whatscommerce-logo.png'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { checkHealth } from '@/lib/api'
+import { PlatformPanel } from '@/components/platform-panel'
 
 type Connection = 'idle' | 'checking' | 'ready' | 'error'
 
@@ -30,11 +31,11 @@ function App() {
     <main className="mx-auto flex min-h-svh max-w-3xl flex-col justify-center gap-8 px-5 py-10 sm:px-8">
       <header className="space-y-4">
         <img className="h-auto w-full" src={logo} alt="WhatsCommerce EC: ventas y atención por WhatsApp para tu negocio" />
-        <p className="text-sm font-semibold text-primary-dark">ADMINWEB · BASE TÉCNICA</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Todo empieza con una base segura.</h1>
+        <p className="text-sm font-semibold text-primary-dark">ADMINWEB · WhatsCommerce EC</p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Administración de empresas.</h1>
         <p className="max-w-xl leading-relaxed">
-          Proyecto inicial del panel administrativo. Las funciones de empresas,
-          usuarios y ventas se incorporarán en las siguientes entregas.
+          Registro empresarial y consulta de metadatos, con permisos de plataforma
+          comprobados por el servidor en cada operación.
         </p>
       </header>
       <Card>
@@ -51,8 +52,9 @@ function App() {
           </Button>
         </CardContent>
       </Card>
+      <PlatformPanel />
       <aside className="rounded-lg border-l-4 border-accent px-4 py-2 text-sm leading-relaxed">
-        Esta pantalla no administra datos reales ni representa un módulo funcional terminado.
+        Las operaciones requieren el Backend autorizado y habilitado. Registrar una empresa no crea usuarios ni activa su acceso comercial.
       </aside>
     </main>
   )

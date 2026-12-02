@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { checkHealth } from './lib/api'
 
-vi.mock('./lib/api', () => ({ checkHealth: vi.fn() }))
+vi.mock('./lib/api', async importOriginal => ({ ...await importOriginal<typeof import('./lib/api')>(), checkHealth: vi.fn() }))
 
 describe('pantalla inicial (API simulada)', () => {
   it('muestra marca y no comprueba automáticamente la conexión', () => {
