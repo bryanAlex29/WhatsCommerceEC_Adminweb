@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Fuente única de identidad. No hay modo oscuro aprobado en este bootstrap. */
+:root {
+  --brand-primary: #059669;
+  --brand-primary-dark: #064E3B;
+  --brand-secondary: #0F172A;
+  --brand-background: #F8FAFC;
+  --brand-accent: #F59E0B;
+  --background: var(--brand-background);
+  --foreground: var(--brand-secondary);
+  --card: var(--brand-background);
+  --card-foreground: var(--brand-secondary);
+  --popover: var(--brand-background);
+  --popover-foreground: var(--brand-secondary);
+  --primary: var(--brand-primary);
+  /* Texto oscuro sobre esmeralda para no asumir contraste de texto blanco. */
+  --primary-foreground: var(--brand-secondary);
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-background);
+  --muted: var(--brand-background);
+  --muted-foreground: var(--brand-primary-dark);
+  --accent: var(--brand-accent);
+  --accent-foreground: var(--brand-secondary);
+  --destructive: var(--brand-secondary);
+  --border: color-mix(in srgb, var(--brand-primary-dark) 25%, transparent);
+  --input: var(--border);
+  --ring: var(--brand-primary-dark);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply m-0 bg-background font-sans text-foreground; }
+}
+
+/* Minimal workspace: corporate tokens only, no new brand or semantic colors. */
+.admin-app { min-height:100svh; }
+.platform-shell { display:grid; grid-template-columns:240px minmax(0,1fr); min-height:calc(100svh - 70px); }
+.platform-sidebar { padding:32px 24px; border-right:1px solid var(--border); display:flex; flex-direction:column; gap:28px; }
+.brand-logo { width:168px; max-width:100%; height:auto; object-fit:contain; }
+.brand-link { display:block; }
+.eyebrow { font-size:10px; font-weight:650; letter-spacing:.14em; color:var(--brand-primary-dark); }
+.platform-sidebar nav { display:grid; gap:8px; }
+.platform-sidebar nav button { display:flex; align-items:center; justify-content:space-between; padding:12px; border-radius:8px; text-align:left; font-size:14px; min-height:44px; cursor:pointer; }
+.platform-sidebar nav button[aria-current] { background:var(--brand-primary-dark); color:var(--brand-background); }
+.sidebar-account { margin-top:auto; display:grid; gap:16px; padding-top:32px; }
+.platform-content { min-width:0; padding:36px clamp(20px,4vw,64px); display:flex; flex-direction:column; gap:24px; }
+.workspace-header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:8px; }
+.workspace-header h1 { font-size:clamp(24px,3vw,32px); letter-spacing:-.04em; font-weight:600; margin-top:8px; }
+.workspace-label,.scope-note,.session-note { font-size:12px; color:var(--brand-primary-dark); line-height:1.6; }
+.session-note { margin-top:auto; padding-top:12px; }
+.scope-note { max-width:68ch; }
+.login-shell { max-width:1120px; margin:auto; }
+.login-shell .platform-content { min-height:calc(100svh - 80px); }
+.login-layout { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(32px,7vw,96px); margin-block:auto; padding-block:36px; }
+.login-intro { display:grid; gap:24px; }
+.login-intro h1 { font-size:clamp(32px,4vw,48px); letter-spacing:-.05em; line-height:1.15; font-weight:600; }
+.login-intro>p:last-child { max-width:32ch; line-height:1.8; font-size:15px; }
+.login-card { padding-block:28px; }
+.form-description { font-size:13px; line-height:1.7; color:var(--brand-primary-dark); max-width:75ch; }
+.platform-content [data-slot=card] { box-shadow:none; border-radius:12px; --card-spacing:24px; }
+.platform-content label { font-size:13px; font-weight:500; line-height:1.6; }
+.platform-content input:not([type=checkbox]) { min-height:44px; background:transparent; box-shadow:none; }
+.platform-content input[type=checkbox] { width:18px; height:18px; flex-shrink:0; accent-color:var(--brand-primary-dark); margin-top:3px; }
+.platform-content form>p,.platform-content section>p { font-size:13px; line-height:1.7; }
+.platform-content button { cursor:pointer; min-height:44px; height:auto; white-space:normal; overflow-wrap:anywhere; }
+.platform-content button:disabled { cursor:not-allowed; }
+.platform-content [role=alert],.platform-content [role=status] { border-left:3px solid var(--brand-accent); padding:12px 16px; font-size:14px; line-height:1.7; }
+.company-table-wrap { overflow-x:auto; position:relative; min-width:0; }
+.company-table { width:100%; border-collapse:collapse; font-size:14px; text-align:left; }
+.company-table th { font-size:11px; font-weight:500; color:var(--brand-primary-dark); padding:12px 16px; border-bottom:1px solid var(--border); }
+.company-table td { padding:20px 16px; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+.company-table td:last-child { text-align:right; }
+.company-name { font-weight:550; }
+.company-status { display:inline-flex; align-items:center; padding:5px 10px; border:1px solid var(--border); border-radius:20px; font-size:11px; line-height:1.5; width:fit-content; }
+.company-status[data-status=ACTIVE] { border-color:var(--brand-primary-dark); color:var(--brand-primary-dark); }
+.company-status[data-status=PENDING_ACTIVATION] { border-style:dashed; }
+.company-status[data-status=SUSPENDED] { font-weight:650; }
+.detail-tabs { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.detail-tabs button { padding:10px 14px; min-height:44px; border-radius:8px; font-size:13px; }
+.detail-tabs button[aria-current] { background:var(--brand-primary-dark); color:var(--brand-background); }
+.company-facts dt { font-size:11px; font-weight:500; color:var(--brand-primary-dark); margin-bottom:6px; }
+.company-facts dd { font-size:14px; line-height:1.7; }
+.technical-panel { margin:0 24px 0 264px; border-top:1px solid var(--border); padding:18px 0; font-size:12px; }
+.technical-panel summary { cursor:pointer; width:fit-content; padding:4px; }
+.technical-panel [data-slot=card] { margin-top:16px; max-width:640px; }
+.admin-app:has(.login-shell)>.technical-panel { margin-inline:auto; max-width:1040px; padding-inline:20px; }
+:where(button,a,input,summary):focus-visible { outline:2px solid var(--brand-primary-dark); outline-offset:4px; }
+@media(max-width:800px) {
+  .platform-shell { grid-template-columns:minmax(0,1fr); }
+  .platform-sidebar { padding:18px 20px; border-right:0; border-bottom:1px solid var(--border); gap:16px; }
+  .platform-sidebar .brand-logo { width:120px; }
+  .platform-sidebar>.eyebrow { display:none; }
+  .platform-sidebar nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sidebar-account { margin:0; padding:0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .platform-content { padding:24px 20px; }
+  .workspace-label { display:none; }
+  .technical-panel { margin-inline:20px; }
+  .login-layout { grid-template-columns:minmax(0,1fr); gap:32px; max-width:480px; margin-inline:auto; }
+  .login-intro { gap:16px; }
+  .login-intro h1 { font-size:32px; }
+  .company-table td,.company-table th { padding:12px 8px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+
+/* Approved green workspace reference, adapted to existing platform capabilities. */
+.platform-shell { grid-template-columns:248px minmax(0,1fr); }
+.platform-sidebar { background:var(--brand-primary-dark); color:var(--brand-background); border-right:0; padding:28px 18px; position:sticky; top:0; height:100svh; align-self:start; overflow-y:auto; }
+.platform-sidebar .brand-link { border-radius:12px; padding:10px; background:transparent; }
+.platform-sidebar .brand-logo { display:block; width:184px; margin:auto; }
+.platform-sidebar>.eyebrow { color:var(--brand-background); opacity:.8; padding-inline:12px; font-size:9px; }
+.platform-sidebar nav button { justify-content:flex-start; gap:12px; color:var(--brand-background); }
+.platform-sidebar nav button[aria-current] { background:var(--brand-primary); color:var(--brand-secondary); font-weight:650; }
+.platform-sidebar .sidebar-account { border-top:1px solid color-mix(in srgb,var(--brand-background) 25%,transparent); }
+.sidebar-account>[data-slot=button] { background:transparent; color:var(--brand-background); border-color:color-mix(in srgb,var(--brand-background) 35%,transparent); gap:10px; }
+.sidebar-account>[data-slot=button]:hover { background:var(--brand-background); color:var(--brand-primary-dark); }
+.account-identity { display:flex; align-items:center; gap:12px; font-size:13px; }
+.account-identity p { font-size:11px; margin-top:3px; }
+.account-avatar { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--brand-background); color:var(--brand-primary-dark); }
+.platform-content { padding:24px clamp(20px,2.5vw,40px); gap:20px; }
+.workspace-header { gap:20px; margin-bottom:8px; }
+.workspace-breadcrumb { display:flex; align-items:center; gap:10px; font-size:12px; margin-bottom:22px; }
+.workspace-breadcrumb span:last-child { color:var(--brand-primary-dark); font-weight:650; }
+.workspace-title { display:flex; gap:16px; align-items:flex-start; }
+.workspace-title>svg { color:var(--brand-primary-dark); flex-shrink:0; margin-top:6px; }
+.workspace-title h1 { margin:0; font-size:32px; }
+.workspace-title p { font-size:13px; margin-top:5px; }
+.workspace-label { display:flex; align-items:center; gap:8px; white-space:nowrap; border:1px solid var(--border); border-radius:12px; padding:12px 16px; align-self:flex-start; }
+.company-overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.overview-card { display:flex; align-items:center; gap:12px; padding:18px; border:1px solid var(--border); border-radius:14px; box-shadow:0 3px 14px color-mix(in srgb,var(--brand-primary-dark) 6%,transparent); }
+.overview-card p { font-size:12px; line-height:1.5; }
+.overview-card strong { font-size:27px; line-height:1.3; font-weight:650; }
+.overview-icon,.company-row-icon { background:color-mix(in srgb,var(--brand-primary) 12%,var(--brand-background)); color:var(--brand-primary-dark); display:grid; place-items:center; border-radius:12px; flex-shrink:0; width:46px; height:46px; }
+.overview-scope { grid-column:1/-1; font-size:11px; color:var(--brand-primary-dark); }
+.workspace-columns { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:start; }
+.workspace-columns.has-panel { grid-template-columns:minmax(0,1fr) minmax(330px,410px); }
+.platform-content .companies-card,.workspace-panel { box-shadow:0 3px 18px color-mix(in srgb,var(--brand-primary-dark) 7%,transparent); border:1px solid var(--border); }
+.list-heading { display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+.list-heading>svg { color:var(--brand-primary-dark); flex-shrink:0; }
+.list-heading>div { flex:1; min-width:160px; }
+.list-heading>[data-slot=button] { gap:8px; }
+.company-filter-bar { display:flex; flex-wrap:wrap; gap:12px; }
+.company-search-form { display:flex; flex:1; flex-wrap:wrap; min-width:0; gap:8px; }
+.company-search { display:flex; align-items:center; gap:6px; flex:1; min-width:180px; border:1px solid var(--input); border-radius:9px; padding-left:12px; }
+.company-search input { border:0; min-width:0; width:100%; }
+.company-state-filter { display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:9px; padding:0 12px; min-width:160px; }
+.company-state-filter select { min-height:44px; min-width:0; max-width:210px; background:transparent; color:var(--foreground); }
+.company-table { min-width:650px; }
+.company-table th { background:color-mix(in srgb,var(--brand-primary-dark) 4%,var(--brand-background)); color:var(--foreground); padding-block:14px; }
+.company-row-identity { display:flex; align-items:center; gap:10px; min-width:180px; }
+.company-row-icon { width:38px; height:38px; border-radius:10px; }
+.company-name { display:block; font-size:14px; }
+.company-legal-name { display:block; font-size:12px; margin-top:3px; }
+.company-table td { font-size:13px; }
+.company-status { gap:5px; white-space:nowrap; }
+.company-status[data-status=ACTIVE] { background:color-mix(in srgb,var(--brand-primary) 12%,var(--brand-background)); }
+.company-status[data-status=PENDING_ACTIVATION] { background:color-mix(in srgb,var(--brand-accent) 12%,var(--brand-background)); color:var(--brand-secondary); }
+.company-status[data-status=SUSPENDED] { background:color-mix(in srgb,var(--brand-secondary) 6%,var(--brand-background)); }
+.list-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding-top:8px; font-size:12px; }
+.workspace-panel { border-radius:16px; overflow:hidden; min-width:0; scroll-margin-top:20px; position:sticky; top:20px; max-height:calc(100svh - 40px); display:flex; flex-direction:column; }
+.panel-title { display:flex; gap:12px; align-items:center; padding:22px; border-bottom:1px solid var(--border); flex-shrink:0; }
+.panel-title>svg { color:var(--brand-primary-dark); flex-shrink:0; }
+.panel-title h2 { font-size:20px; font-weight:650; }
+.panel-title>div { flex:1; min-width:0; }
+.panel-content { padding:20px; min-width:0; min-height:0; overflow-y:auto; overscroll-behavior-y:contain; scrollbar-gutter:stable; }
+.panel-content [data-slot=card] { border:0; box-shadow:none; --card-spacing:0px; padding:0; gap:18px; outline:none; }
+.panel-content [data-slot=card-header],.panel-content [data-slot=card-content] { padding-inline:0; }
+.panel-content fieldset { grid-template-columns:minmax(0,1fr); }
+.panel-content .detail-tabs { gap:4px; }
+.panel-content .detail-tabs button { padding-inline:8px; font-size:12px; }
+.panel-form-actions { display:flex; flex-wrap:wrap; gap:12px; padding-top:20px; border-top:1px solid var(--border); }
+.panel-form-actions button:last-child { flex:1; }
+.required-label::after { content:' *'; color:var(--brand-primary-dark); }
+.panel-feedback { margin-bottom:20px; }
+.technical-panel { margin-left:272px; }
+.login-intro { background:var(--brand-primary-dark); color:var(--brand-background); padding:32px; border-radius:20px; }
+.login-intro>.eyebrow { color:var(--brand-background); }
+.login-intro .brand-logo { background:var(--brand-background); padding:8px; border-radius:12px; }
+.sidebar-brand-name { font-size:21px; font-weight:700; line-height:1.4; color:var(--brand-background); }
+.workspace-logo { width:180px; max-width:30%; height:auto; align-self:center; }
+.login-card .brand-logo { width:200px; max-width:100%; height:auto; background:transparent; padding:0; }
+.platform-sidebar :where(button,a):focus-visible { outline-color:var(--brand-accent); }
+@media(max-width:1250px) {
+  .workspace-columns.has-panel { grid-template-columns:minmax(0,1fr); }
+  .has-panel>.workspace-panel { grid-row:1; }
+  .company-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:800px) {
+  .platform-shell { grid-template-columns:minmax(0,1fr); }
+  .platform-sidebar { padding:16px 20px; position:static; height:auto; }
+  .platform-sidebar .brand-link { align-self:flex-start; }
+  .platform-sidebar .brand-logo { width:120px; }
+  .platform-sidebar nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sidebar-account { padding-top:16px; }
+  .account-identity { display:none; }
+  .workspace-header { align-items:flex-start; }
+  .workspace-header { flex-wrap:wrap; }
+  .workspace-logo { order:-1; width:150px; max-width:100%; }
+  .workspace-label { display:none; }
+  .workspace-title h1 { font-size:28px; }
+  .overview-card { padding:12px; gap:8px; }
+  .overview-icon { width:32px; height:38px; }
+  .overview-card p { font-size:11px; }
+  .technical-panel { margin-inline:20px; }
+  .panel-content { padding:16px; }
+  .workspace-panel { max-height:calc(100svh - 32px); top:16px; }
+  .company-state-filter { max-width:100%; }
+}
