@@ -40,13 +40,15 @@ const branchFields=[['name','Nombre de sucursal',150],['address','Dirección de 
 export function BranchManagement({session}:{session:PlatformSession}) {
   const state=useSyncExternalStore(session.subscribe,session.getSnapshot);const id=useId()
   const [editing,setEditing]=useState<string|undefined>();const [input,setInput]=useState(blank)
+  const [formOpen,setFormOpen]=useState(false)
   const submit=async(event:FormEvent)=>{
     event.preventDefault();await session.saveBranch({...input,email:input.email.trim()?input.email:null,phone:input.phone.trim()?input.phone:null},editing)
-    if(session.getSnapshot().outcome==='success'){setInput(blank());setEditing(undefined)}
+    if(session.getSnapshot().outcome==='success'){setInput(blank());setEditing(undefined);setFormOpen(false)}
   }
   return <section aria-label="Sucursales de esta empresa" className="space-y-4 border-t pt-4">
     <h3 className="font-semibold">Sucursales</h3>
     <div className="flex flex-wrap gap-3">
+      <Button type="button" disabled={state.busy||state.writeBlocked} onClick={()=>{setEditing(undefined);setInput(blank());setFormOpen(true)}}>Nueva sucursal</Button>
       <Button type="button" variant="outline" className="min-h-11" disabled={state.busy} onClick={()=>{setEditing(undefined);setInput(blank());void session.loadBranches()}}>Actualizar sucursales</Button>
       {state.branchCursor&&<Button type="button" className="min-h-11" disabled={state.busy} onClick={()=>void session.loadBranches(true)}>Cargar más sucursales</Button>}
     </div>
@@ -54,9 +56,9 @@ export function BranchManagement({session}:{session:PlatformSession}) {
     <ul className="space-y-3">{state.branches.map(branch=><li key={branch.id} className="space-y-2 break-words rounded-lg border border-border p-3">
       <p className="font-semibold">{branch.name}</p><p>{branch.address}</p>
       {branch.email&&<p>{branch.email}</p>}{branch.phone&&<p>{branch.phone}</p>}
-      <Button type="button" variant="outline" className="min-h-11" disabled={state.busy||state.writeBlocked} onClick={()=>{setEditing(branch.id);setInput({name:branch.name,address:branch.address,email:branch.email??'',phone:branch.phone??''})}} aria-label={`Editar sucursal ${branch.name}`}>Editar sucursal</Button>
+      <Button type="button" variant="outline" className="min-h-11" disabled={state.busy||state.writeBlocked} onClick={()=>{setFormOpen(true);setEditing(branch.id);setInput({name:branch.name,address:branch.address,email:branch.email??'',phone:branch.phone??''})}} aria-label={`Editar sucursal ${branch.name}`}>Editar sucursal</Button>
     </li>)}</ul>
-    <h3 className="font-semibold">{editing?'Editar sucursal':'Registrar sucursal'}</h3>
+    {formOpen&&<><h3 className="font-semibold">{editing?'Editar sucursal':'Registrar sucursal'}</h3>
     <p>Los contactos son opcionales; dejarlos vacíos al editar elimina únicamente ese contacto. No se traslada una sucursal a otra empresa.</p>
     <form onSubmit={event=>{void submit(event)}} className="space-y-4">
       <fieldset disabled={state.busy||state.writeBlocked} className="grid min-w-0 gap-4 md:grid-cols-2">
@@ -65,7 +67,7 @@ export function BranchManagement({session}:{session:PlatformSession}) {
         </div>)}
       </fieldset>
       <Button type="submit" className="min-h-11" disabled={state.busy||state.writeBlocked}>{editing?'Guardar cambios de sucursal':'Registrar sucursal'}</Button>
-      {editing&&<Button type="button" variant="outline" className="min-h-11" disabled={state.busy} onClick={()=>{setEditing(undefined);setInput(blank())}}>Cancelar edición de sucursal</Button>}
-    </form>
+      <Button type="button" variant="outline" className="min-h-11" disabled={state.busy} onClick={()=>{setEditing(undefined);setInput(blank());setFormOpen(false)}}>{editing?'Cancelar edición de sucursal':'Cancelar registro de sucursal'}</Button>
+    </form></>}
   </section>
 }

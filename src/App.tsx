@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import logo from '@/assets/whatscommerce-logo.png'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { checkHealth } from '@/lib/api'
@@ -28,16 +27,10 @@ function App() {
   }
 
   return (
-    <main className="mx-auto flex min-h-svh max-w-3xl flex-col justify-center gap-8 px-5 py-10 sm:px-8">
-      <header className="space-y-4">
-        <img className="h-auto w-full" src={logo} alt="WhatsCommerce EC: ventas y atención por WhatsApp para tu negocio" />
-        <p className="text-sm font-semibold text-primary-dark">ADMINWEB · WhatsCommerce EC</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Administración de empresas.</h1>
-        <p className="max-w-xl leading-relaxed">
-          Registro empresarial y consulta de metadatos, con permisos de plataforma
-          comprobados por el servidor en cada operación.
-        </p>
-      </header>
+    <main className="admin-app">
+      <PlatformPanel />
+      <details className="technical-panel">
+        <summary>Conexión y ayuda técnica</summary>
       <Card>
         <CardHeader>
           <h2 className="text-xl font-semibold">Estado del servidor</h2>
@@ -52,10 +45,7 @@ function App() {
           </Button>
         </CardContent>
       </Card>
-      <PlatformPanel />
-      <aside className="rounded-lg border-l-4 border-accent px-4 py-2 text-sm leading-relaxed">
-        Las operaciones requieren el Backend autorizado y habilitado. Registrar una empresa no crea usuarios ni activa su acceso comercial.
-      </aside>
+      </details>
     </main>
   )
 }
